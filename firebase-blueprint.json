@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered Msosi Chap marketplace user (customer, restaurant owner, or admin)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["CUSTOMER", "RESTAURANT_OWNER", "ADMIN"] },
+        "profileImage": { "type": "string", "maxLength": 1000 },
+        "profileImagePath": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "selectedArea": { "type": "string", "maxLength": 120 },
+        "savedAddresses": { "type": "array", "description": "Up to 10 saved delivery addresses" },
+        "favouriteRestaurantIds": { "type": "array", "description": "Up to 50 favourite restaurant IDs" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "email", "phone", "role", "status", "createdAt", "updatedAt"]
+    },
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Vendor storefront and business configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "logo": { "type": "string", "maxLength": 1000 },
+        "logoPath": { "type": "string", "maxLength": 300 },
+        "logoColor": { "type": "string", "maxLength": 16 },
+        "coverImage": { "type": "string", "maxLength": 1000 },
+        "coverImagePath": { "type": "string", "maxLength": 300 },
+        "cuisine": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "address": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "openingHours": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "deliveryFee": { "type": "number" },
+        "minimumOrder": { "type": "number" },
+        "prepTime": { "type": "string", "maxLength": 60 },
+        "prepMinutes": { "type": "number" },
+        "priceTier": { "type": "string", "enum": ["$", "$$", "$$$"] },
+        "menuLayout": { "type": "string", "enum": ["grid", "compact"] },
+        "isOpen": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "SUSPENDED"] },
+        "commissionRate": { "type": "number" },
+        "rating": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerId", "name", "slug", "description", "cuisine", "area",
+        "address", "phone", "email", "openingHours", "deliveryFee", "minimumOrder",
+        "isOpen", "isFeatured", "approvalStatus", "commissionRate", "createdAt", "updatedAt"
+      ]
+    },
+    "RestaurantPrivate": {
+      "title": "RestaurantPrivate",
+      "description": "Private payout and notification settings isolated from public reads",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessName": { "type": "string", "maxLength": 150 },
+        "payoutAccount": { "type": "string", "maxLength": 150 },
+        "notifySound": { "type": "boolean" },
+        "notifySms": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessName", "payoutAccount", "notifySound", "notifySms", "updatedAt"]
+    },
+    "MenuCategory": {
+      "title": "MenuCategory",
+      "description": "Restaurant-scoped food menu category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurantId", "name", "active", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Global marketplace craving category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "image": { "type": "string", "maxLength": 1000 },
+        "imagePath": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 400 },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["id", "name", "image", "description", "active"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Dish/meal item belonging to a restaurant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 800 },
+        "image": { "type": "string", "maxLength": 1000 },
+        "imagePath": { "type": "string", "maxLength": 300 },
+        "price": { "type": "number" },
+        "available": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "popular": { "type": "boolean" },
+        "weeklyOrders": { "type": "number" },
+        "addOns": { "type": "array", "description": "Up to 15 optional dish add-ons" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurantId", "ownerId", "categoryId", "name", "description", "image", "price", "available", "featured", "addOns", "createdAt", "updatedAt"]
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "Persistent single-restaurant shopping cart per authenticated customer",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "items": { "type": "array", "description": "Up to 30 line items" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "restaurantId", "items", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Verified food order tied to one customer and one restaurant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantName": { "type": "string", "maxLength": 120 },
+        "items": { "type": "array", "description": "1 to 30 ordered items" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "commission": { "type": "number" },
+        "restaurantEarnings": { "type": "number" },
+        "total": { "type": "number" },
+        "customerDetails": { "type": "object" },
+        "deliveryAddress": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "paymentMethod": { "type": "string", "enum": ["CASH_ON_DELIVERY", "M_PESA", "AIRTEL_MONEY", "MIXX_BY_YAS", "CARD"] },
+        "paymentStatus": { "type": "string", "enum": ["UNPAID", "PENDING_VERIFICATION", "PAID", "FAILED", "CASH_ON_DELIVERY"] },
+        "orderStatus": { "type": "string", "enum": ["PENDING", "ACCEPTED", "PREPARING", "READY", "COMPLETED", "REJECTED", "CANCELLED"] },
+        "rejectionReason": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "estimatedReadyTime": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orderNumber", "customerId", "restaurantId", "restaurantOwnerId",
+        "restaurantName", "items", "subtotal", "deliveryFee", "commission",
+        "restaurantEarnings", "total", "customerDetails", "deliveryAddress",
+        "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment transaction record linked to an order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["CASH_ON_DELIVERY", "M_PESA", "AIRTEL_MONEY", "MIXX_BY_YAS", "CARD"] },
+        "transactionReference": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["INITIATED", "PENDING_VERIFICATION", "VERIFIED", "FAILED", "CASH_ON_DELIVERY"] },
+        "mode": { "type": "string", "enum": ["SANDBOX", "LIVE"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "customerId", "restaurantId", "restaurantOwnerId", "amount", "method", "transactionReference", "status", "mode", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer rating and comment for a restaurant order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "restaurantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerId", "customerName", "restaurantId", "orderId", "rating", "comment", "createdAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Admin-managed promotional campaign and banner",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "badge": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 600 },
+        "image": { "type": "string", "maxLength": 1000 },
+        "imagePath": { "type": "string", "maxLength": 300 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "discountType": { "type": "string", "enum": ["PERCENTAGE", "FIXED_TZS", "FREE_DELIVERY"] },
+        "discountValue": { "type": "number" },
+        "active": { "type": "boolean" },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "image", "discountType", "discountValue", "active", "startDate", "endDate", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform configuration managed by admins",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "currency": { "type": "string", "enum": ["TZS"] },
+        "defaultCommission": { "type": "number" },
+        "contactEmail": { "type": "string", "maxLength": 180 },
+        "contactPhone": { "type": "string", "maxLength": 32 },
+        "platformLogo": { "type": "string", "maxLength": 1000 },
+        "platformLogoPath": { "type": "string", "maxLength": 300 },
+        "heroBannerImage": { "type": "string", "maxLength": 1000 },
+        "heroBannerPath": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "currency", "defaultCommission", "contactEmail", "contactPhone", "platformLogo", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-provisioned admin authorization marker",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User accounts and PII (strictly isolated to owner or admin)"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Server-provisioned admin records (read-only to owner/admin, client writes forbidden)"
+    },
+    "/restaurants/{restaurantId}": {
+      "schema": { "$ref": "#/entities/Restaurant" },
+      "description": "Restaurant storefronts (approved visible to public; pending/rejected/suspended only to owner/admin)"
+    },
+    "/restaurants/{restaurantId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/RestaurantPrivate" },
+      "description": "Private payout/billing details for restaurant owner and admin only"
+    },
+    "/restaurants/{restaurantId}/menuCategories/{categoryId}": {
+      "schema": { "$ref": "#/entities/MenuCategory" },
+      "description": "Restaurant-specific menu categories gated by parent restaurant ownership"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Global craving/cuisine categories managed by admins"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Restaurant menu items owned by restaurant owner"
+    },
+    "/carts/{userId}": {
+      "schema": { "$ref": "#/entities/Cart" },
+      "description": "Persistent shopping cart owned by a single customer"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders visible only to order customer, restaurant owner, and admins"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment records visible only to order customer, restaurant owner, and admins"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews for completed orders"
+    },
+    "/promotions/{promoId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Promotional campaigns managed by admins"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Global marketplace configuration"
+    }
+  }
+}

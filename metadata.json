@@ -1,0 +1,6 @@
+{
+  "name": "Msosi Chap",
+  "description": "Order fresh local food directly from Dar es Salaam's most loved restaurants, with full customer ordering, restaurant partner portal, and marketplace admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
